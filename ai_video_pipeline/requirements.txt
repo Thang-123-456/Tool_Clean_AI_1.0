@@ -1,0 +1,35 @@
+# =============================================================================
+# requirements.txt — Intel i5-1340P / Iris Xe environment
+# Install: pip install -r requirements.txt
+# =============================================================================
+
+# ── Core ML ───────────────────────────────────────────────────────────────
+# CPU-only PyTorch — significantly smaller download than CUDA builds
+torch>=2.1.0
+torchaudio>=2.1.0
+torchvision>=0.16.0
+
+# ── Computer vision ───────────────────────────────────────────────────────
+opencv-python>=4.8.0          # main CV lib (no CUDA bindings needed)
+numpy>=1.24.0
+
+# ── YOLO object detection ─────────────────────────────────────────────────
+ultralytics>=8.0.0            # includes YOLOv8; auto-downloads yolov8n.pt
+
+# ── Audio stem separation ─────────────────────────────────────────────────
+demucs>=4.0.0
+
+# ── Audio processing ──────────────────────────────────────────────────────
+librosa>=0.10.0               # time-preserving pitch shift (phase vocoder)
+soundfile>=0.12.0             # backend for librosa file I/O
+resampy>=0.4.0                # high-quality resampling used by librosa
+
+# Optional: faster pitch shift backend (pedalboard uses VST3 internally)
+# pedalboard>=0.7.0
+
+# ── FFmpeg Python bindings (used only for metadata; actual encode = subprocess)
+# ffmpeg-python>=0.2.0        # optional; uncomment if you want ffmpeg-python API
+
+# ── Utilities ─────────────────────────────────────────────────────────────
+tqdm>=4.65.0
+scipy>=1.11.0                 # used by librosa internally
